@@ -1,0 +1,23 @@
+version: 2
+sources:
+  - name: macro
+    schema: p4_input
+    tables:
+      - name: runs
+      - name: observations
+      - name: series
+  - name: banking
+    schema: "{{ env_var('FINANCE_SCHEMA', 'p31_candidate') }}"
+    tables:
+      - name: mart_bank_kpis
+      - name: mart_validation
+models:
+  - name: mart_bank_macro
+    description: Latest revised macro context attached once per bank and quarter. National measures must not be summed.
+    columns:
+      - name: cert
+        data_tests: [not_null]
+  - name: mart_macro_quarterly
+    description: Calendar aligned indicators by snapshot, with strict completeness and exact lags.
+  - name: mart_bank_macro_asof
+    description: Exact ALFRED cutoff paired with subsequently assembled financial history. Not point-in-time financials.

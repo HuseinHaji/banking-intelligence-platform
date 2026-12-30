@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: finance
+    schema: p5_finance
+    tables:
+      - name: mart_bank_kpis
+  - name: macro
+    schema: p5_macro
+    tables:
+      - name: mart_bank_macro
+      - name: mart_macro_quarterly

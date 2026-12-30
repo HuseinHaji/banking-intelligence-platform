@@ -1,0 +1,13 @@
+snapshots:
+  - name: snap_bank_attributes
+
+    relation: ref('dim_bank')
+
+    config:
+      unique_key: cert
+      strategy: check
+
+      check_cols:
+        - bank_name
+        - city
+        - state

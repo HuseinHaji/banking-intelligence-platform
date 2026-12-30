@@ -1,0 +1,1182 @@
+{
+  "version": "6.2b.1",
+  "created": "2026-12-29T23:00:27.709628+00:00",
+  "splits": {
+    "train": [
+      "2015-01-01",
+      "2022-12-31"
+    ],
+    "validation": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-01",
+      "2026-09-30"
+    ]
+  },
+  "methodology": "Phase 3.1 preferred + 6.1 engineered, retrospective",
+  "models": {
+    "panel.sql": "febca95bb7dc03068b1aa24c49bcf858ca8a830b1c19338cadc0208e7c6f5a5e",
+    "features.sql": "19024d0ec44a3204686890b97c1f63603ed4dc0daf179699a14d97e38b18def2",
+    "outcomes.sql": "115aaf4deaaad70c8da59109014a9e1f6025b8e055e2e383b83f9b62c4c2847a"
+  },
+  "metadata_only": [
+    "cert",
+    "report_date",
+    "eligible",
+    "population",
+    "asset_band",
+    "run_id"
+  ],
+  "features": {
+    "total_assets": {
+      "availability": "bank filing",
+      "formula": "research_61.features.total_assets",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "total_deposits": {
+      "availability": "bank filing",
+      "formula": "research_61.features.total_deposits",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "total_equity": {
+      "availability": "bank filing",
+      "formula": "research_61.features.total_equity",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "net_loans": {
+      "availability": "bank filing",
+      "formula": "research_61.features.net_loans",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "noncurrent_loans": {
+      "availability": "bank filing",
+      "formula": "research_61.features.noncurrent_loans",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "credit_provisions_q": {
+      "availability": "bank filing",
+      "formula": "research_61.features.credit_provisions_q",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "income_q": {
+      "availability": "bank filing",
+      "formula": "research_61.features.income_q",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "roa_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.roa_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "roe_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.roe_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "reported_nim_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.reported_nim_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "noncurrent_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.noncurrent_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "efficiency_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.efficiency_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "net_loans_deposits_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.net_loans_deposits_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "equity_to_assets_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.equity_to_assets_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "cet1_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.cet1_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "chargeoff_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.chargeoff_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "log_assets": {
+      "availability": "bank filing",
+      "formula": "research_61.features.log_assets",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "total_assets_qoq_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.total_assets_qoq_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "total_deposits_qoq_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.total_deposits_qoq_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "net_loans_qoq_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.net_loans_qoq_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "total_assets_yoy_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.total_assets_yoy_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "total_deposits_yoy_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.total_deposits_yoy_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "net_loans_yoy_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.net_loans_yoy_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "consecutive_n": {
+      "availability": "bank filing",
+      "formula": "research_61.features.consecutive_n",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "lag_roa_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.lag_roa_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "lag_noncurrent_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.lag_noncurrent_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "lag_reported_nim_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.lag_reported_nim_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "mean4_roa_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.mean4_roa_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "mean4_reported_nim_pct": {
+      "availability": "bank filing",
+      "formula": "research_61.features.mean4_reported_nim_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "sd4_roa": {
+      "availability": "bank filing",
+      "formula": "research_61.features.sd4_roa",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "change_roa": {
+      "availability": "bank filing",
+      "formula": "research_61.features.change_roa",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "change_noncurrent": {
+      "availability": "bank filing",
+      "formula": "research_61.features.change_noncurrent",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "funds": {
+      "availability": "macro release",
+      "formula": "research_61.features.funds",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "unemployment": {
+      "availability": "macro release",
+      "formula": "research_61.features.unemployment",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "inflation_pct": {
+      "availability": "macro release",
+      "formula": "research_61.features.inflation_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "gdp_qoq_pct": {
+      "availability": "macro release",
+      "formula": "research_61.features.gdp_qoq_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "spread": {
+      "availability": "macro release",
+      "formula": "research_61.features.spread",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "funds_change_bp": {
+      "availability": "macro release",
+      "formula": "research_61.features.funds_change_bp",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "inverted": {
+      "availability": "macro release",
+      "formula": "research_61.features.inverted",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "lag_funds": {
+      "availability": "macro release",
+      "formula": "research_61.features.lag_funds",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "lag_unemployment": {
+      "availability": "macro release",
+      "formula": "research_61.features.lag_unemployment",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "lag_inflation_pct": {
+      "availability": "macro release",
+      "formula": "research_61.features.lag_inflation_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "lag_gdp_qoq_pct": {
+      "availability": "macro release",
+      "formula": "research_61.features.lag_gdp_qoq_pct",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "lag_spread": {
+      "availability": "macro release",
+      "formula": "research_61.features.lag_spread",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "continuous": {
+      "availability": "bank filing",
+      "formula": "consecutive_n>1",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "negative_equity": {
+      "availability": "bank filing",
+      "formula": "total_equity<0",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "excess_deposits": {
+      "availability": "bank filing",
+      "formula": "total_deposits>total_assets",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "asset_break": {
+      "availability": "bank filing",
+      "formula": "abs(total_assets_qoq_pct)>=50",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "loan_break": {
+      "availability": "bank filing",
+      "formula": "abs(net_loans_qoq_pct)>=100",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "efficiency_tail": {
+      "availability": "bank filing",
+      "formula": "efficiency_pct<0 or efficiency_pct>200",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "thin_lending": {
+      "availability": "bank filing",
+      "formula": "net_loans<0.01*total_assets",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "balance_mix_break": {
+      "availability": "bank filing",
+      "formula": "abs(net_loans_qoq_pct)>=100 and abs(total_assets_qoq_pct)<10",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_total_assets": {
+      "availability": "bank filing",
+      "formula": "total_assets IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_total_deposits": {
+      "availability": "bank filing",
+      "formula": "total_deposits IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_total_equity": {
+      "availability": "bank filing",
+      "formula": "total_equity IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_net_loans": {
+      "availability": "bank filing",
+      "formula": "net_loans IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_noncurrent_loans": {
+      "availability": "bank filing",
+      "formula": "noncurrent_loans IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_credit_provisions_q": {
+      "availability": "bank filing",
+      "formula": "credit_provisions_q IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_income_q": {
+      "availability": "bank filing",
+      "formula": "income_q IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_roa_pct": {
+      "availability": "bank filing",
+      "formula": "roa_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_roe_pct": {
+      "availability": "bank filing",
+      "formula": "roe_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_reported_nim_pct": {
+      "availability": "bank filing",
+      "formula": "reported_nim_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_noncurrent_pct": {
+      "availability": "bank filing",
+      "formula": "noncurrent_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_efficiency_pct": {
+      "availability": "bank filing",
+      "formula": "efficiency_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_net_loans_deposits_pct": {
+      "availability": "bank filing",
+      "formula": "net_loans_deposits_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_equity_to_assets_pct": {
+      "availability": "bank filing",
+      "formula": "equity_to_assets_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_cet1_pct": {
+      "availability": "bank filing",
+      "formula": "cet1_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_chargeoff_pct": {
+      "availability": "bank filing",
+      "formula": "chargeoff_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_log_assets": {
+      "availability": "bank filing",
+      "formula": "log_assets IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_total_assets_qoq_pct": {
+      "availability": "bank filing",
+      "formula": "total_assets_qoq_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_total_deposits_qoq_pct": {
+      "availability": "bank filing",
+      "formula": "total_deposits_qoq_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_net_loans_qoq_pct": {
+      "availability": "bank filing",
+      "formula": "net_loans_qoq_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_total_assets_yoy_pct": {
+      "availability": "bank filing",
+      "formula": "total_assets_yoy_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_total_deposits_yoy_pct": {
+      "availability": "bank filing",
+      "formula": "total_deposits_yoy_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_net_loans_yoy_pct": {
+      "availability": "bank filing",
+      "formula": "net_loans_yoy_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_consecutive_n": {
+      "availability": "bank filing",
+      "formula": "consecutive_n IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_lag_roa_pct": {
+      "availability": "bank filing",
+      "formula": "lag_roa_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_lag_noncurrent_pct": {
+      "availability": "bank filing",
+      "formula": "lag_noncurrent_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_lag_reported_nim_pct": {
+      "availability": "bank filing",
+      "formula": "lag_reported_nim_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_mean4_roa_pct": {
+      "availability": "bank filing",
+      "formula": "mean4_roa_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_mean4_reported_nim_pct": {
+      "availability": "bank filing",
+      "formula": "mean4_reported_nim_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_sd4_roa": {
+      "availability": "bank filing",
+      "formula": "sd4_roa IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_change_roa": {
+      "availability": "bank filing",
+      "formula": "change_roa IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_change_noncurrent": {
+      "availability": "bank filing",
+      "formula": "change_noncurrent IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_funds": {
+      "availability": "macro release",
+      "formula": "funds IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_unemployment": {
+      "availability": "macro release",
+      "formula": "unemployment IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_inflation_pct": {
+      "availability": "macro release",
+      "formula": "inflation_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_gdp_qoq_pct": {
+      "availability": "macro release",
+      "formula": "gdp_qoq_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_spread": {
+      "availability": "macro release",
+      "formula": "spread IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_funds_change_bp": {
+      "availability": "macro release",
+      "formula": "funds_change_bp IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_inverted": {
+      "availability": "macro release",
+      "formula": "inverted IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_lag_funds": {
+      "availability": "macro release",
+      "formula": "lag_funds IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_lag_unemployment": {
+      "availability": "macro release",
+      "formula": "lag_unemployment IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_lag_inflation_pct": {
+      "availability": "macro release",
+      "formula": "lag_inflation_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_lag_gdp_qoq_pct": {
+      "availability": "macro release",
+      "formula": "lag_gdp_qoq_pct IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_lag_spread": {
+      "availability": "macro release",
+      "formula": "lag_spread IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_continuous": {
+      "availability": "bank filing",
+      "formula": "continuous IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_negative_equity": {
+      "availability": "bank filing",
+      "formula": "negative_equity IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_excess_deposits": {
+      "availability": "bank filing",
+      "formula": "excess_deposits IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_asset_break": {
+      "availability": "bank filing",
+      "formula": "asset_break IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_loan_break": {
+      "availability": "bank filing",
+      "formula": "loan_break IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_efficiency_tail": {
+      "availability": "bank filing",
+      "formula": "efficiency_tail IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_thin_lending": {
+      "availability": "bank filing",
+      "formula": "thin_lending IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    },
+    "missing_balance_mix_break": {
+      "availability": "bank filing",
+      "formula": "balance_mix_break IS NULL",
+      "timing": "current or earlier only, release timestamps unverified"
+    }
+  },
+  "missing": "Empty CSV field = unknown. No fitted transformations.",
+  "sample": "All reporters. Filter eligible at origin, never require future membership.",
+  "outcomes": "Next same certificate within split only. ROA, NIM, noncurrent in percent. Profit falls >=25bp, quality share rises >=25bp, both requires both known. Test labels absent.",
+  "reproduce": "python -m research.finalize.freeze",
+  "files": {
+    "train_features.csv.gz": {
+      "rows": 176574,
+      "types": {
+        "cert": "int64",
+        "report_date": "date",
+        "eligible": "boolean",
+        "population": "text",
+        "asset_band": "text",
+        "run_id": "int64",
+        "total_assets": "numeric",
+        "total_deposits": "numeric",
+        "total_equity": "numeric",
+        "net_loans": "numeric",
+        "noncurrent_loans": "numeric",
+        "credit_provisions_q": "numeric",
+        "income_q": "numeric",
+        "roa_pct": "numeric",
+        "roe_pct": "numeric",
+        "reported_nim_pct": "numeric",
+        "noncurrent_pct": "numeric",
+        "efficiency_pct": "numeric",
+        "net_loans_deposits_pct": "numeric",
+        "equity_to_assets_pct": "numeric",
+        "cet1_pct": "numeric",
+        "chargeoff_pct": "numeric",
+        "log_assets": "numeric",
+        "total_assets_qoq_pct": "numeric",
+        "total_deposits_qoq_pct": "numeric",
+        "net_loans_qoq_pct": "numeric",
+        "total_assets_yoy_pct": "numeric",
+        "total_deposits_yoy_pct": "numeric",
+        "net_loans_yoy_pct": "numeric",
+        "consecutive_n": "int64",
+        "lag_roa_pct": "numeric",
+        "lag_noncurrent_pct": "numeric",
+        "lag_reported_nim_pct": "numeric",
+        "mean4_roa_pct": "numeric",
+        "mean4_reported_nim_pct": "numeric",
+        "sd4_roa": "numeric",
+        "change_roa": "numeric",
+        "change_noncurrent": "numeric",
+        "funds": "numeric",
+        "unemployment": "numeric",
+        "inflation_pct": "numeric",
+        "gdp_qoq_pct": "numeric",
+        "spread": "numeric",
+        "funds_change_bp": "numeric",
+        "inverted": "int32",
+        "lag_funds": "numeric",
+        "lag_unemployment": "numeric",
+        "lag_inflation_pct": "numeric",
+        "lag_gdp_qoq_pct": "numeric",
+        "lag_spread": "numeric",
+        "continuous": "boolean",
+        "negative_equity": "boolean",
+        "excess_deposits": "boolean",
+        "asset_break": "boolean",
+        "loan_break": "boolean",
+        "efficiency_tail": "boolean",
+        "thin_lending": "boolean",
+        "balance_mix_break": "boolean",
+        "missing_total_assets": "boolean",
+        "missing_total_deposits": "boolean",
+        "missing_total_equity": "boolean",
+        "missing_net_loans": "boolean",
+        "missing_noncurrent_loans": "boolean",
+        "missing_credit_provisions_q": "boolean",
+        "missing_income_q": "boolean",
+        "missing_roa_pct": "boolean",
+        "missing_roe_pct": "boolean",
+        "missing_reported_nim_pct": "boolean",
+        "missing_noncurrent_pct": "boolean",
+        "missing_efficiency_pct": "boolean",
+        "missing_net_loans_deposits_pct": "boolean",
+        "missing_equity_to_assets_pct": "boolean",
+        "missing_cet1_pct": "boolean",
+        "missing_chargeoff_pct": "boolean",
+        "missing_log_assets": "boolean",
+        "missing_total_assets_qoq_pct": "boolean",
+        "missing_total_deposits_qoq_pct": "boolean",
+        "missing_net_loans_qoq_pct": "boolean",
+        "missing_total_assets_yoy_pct": "boolean",
+        "missing_total_deposits_yoy_pct": "boolean",
+        "missing_net_loans_yoy_pct": "boolean",
+        "missing_consecutive_n": "boolean",
+        "missing_lag_roa_pct": "boolean",
+        "missing_lag_noncurrent_pct": "boolean",
+        "missing_lag_reported_nim_pct": "boolean",
+        "missing_mean4_roa_pct": "boolean",
+        "missing_mean4_reported_nim_pct": "boolean",
+        "missing_sd4_roa": "boolean",
+        "missing_change_roa": "boolean",
+        "missing_change_noncurrent": "boolean",
+        "missing_funds": "boolean",
+        "missing_unemployment": "boolean",
+        "missing_inflation_pct": "boolean",
+        "missing_gdp_qoq_pct": "boolean",
+        "missing_spread": "boolean",
+        "missing_funds_change_bp": "boolean",
+        "missing_inverted": "boolean",
+        "missing_lag_funds": "boolean",
+        "missing_lag_unemployment": "boolean",
+        "missing_lag_inflation_pct": "boolean",
+        "missing_lag_gdp_qoq_pct": "boolean",
+        "missing_lag_spread": "boolean",
+        "missing_continuous": "boolean",
+        "missing_negative_equity": "boolean",
+        "missing_excess_deposits": "boolean",
+        "missing_asset_break": "boolean",
+        "missing_loan_break": "boolean",
+        "missing_efficiency_tail": "boolean",
+        "missing_thin_lending": "boolean",
+        "missing_balance_mix_break": "boolean"
+      },
+      "sha256": "46b4d310013f2c5e91df18d71e679736bb03b982e116d5e2457aaf8ab31499b8"
+    },
+    "train_labels.csv.gz": {
+      "rows": 176574,
+      "types": {
+        "cert": "int64",
+        "report_date": "date",
+        "outcome_date": "date",
+        "next_roa": "numeric",
+        "next_nim": "numeric",
+        "next_noncurrent": "numeric",
+        "profit_down": "boolean",
+        "quality_down": "boolean",
+        "both_down": "boolean"
+      },
+      "sha256": "6bfc3bd82f4295923208e26b7ae9364e3c9d933265f0538d83b443ffff96657b"
+    },
+    "validation_features.csv.gz": {
+      "rows": 37197,
+      "types": {
+        "cert": "int64",
+        "report_date": "date",
+        "eligible": "boolean",
+        "population": "text",
+        "asset_band": "text",
+        "run_id": "int64",
+        "total_assets": "numeric",
+        "total_deposits": "numeric",
+        "total_equity": "numeric",
+        "net_loans": "numeric",
+        "noncurrent_loans": "numeric",
+        "credit_provisions_q": "numeric",
+        "income_q": "numeric",
+        "roa_pct": "numeric",
+        "roe_pct": "numeric",
+        "reported_nim_pct": "numeric",
+        "noncurrent_pct": "numeric",
+        "efficiency_pct": "numeric",
+        "net_loans_deposits_pct": "numeric",
+        "equity_to_assets_pct": "numeric",
+        "cet1_pct": "numeric",
+        "chargeoff_pct": "numeric",
+        "log_assets": "numeric",
+        "total_assets_qoq_pct": "numeric",
+        "total_deposits_qoq_pct": "numeric",
+        "net_loans_qoq_pct": "numeric",
+        "total_assets_yoy_pct": "numeric",
+        "total_deposits_yoy_pct": "numeric",
+        "net_loans_yoy_pct": "numeric",
+        "consecutive_n": "int64",
+        "lag_roa_pct": "numeric",
+        "lag_noncurrent_pct": "numeric",
+        "lag_reported_nim_pct": "numeric",
+        "mean4_roa_pct": "numeric",
+        "mean4_reported_nim_pct": "numeric",
+        "sd4_roa": "numeric",
+        "change_roa": "numeric",
+        "change_noncurrent": "numeric",
+        "funds": "numeric",
+        "unemployment": "numeric",
+        "inflation_pct": "numeric",
+        "gdp_qoq_pct": "numeric",
+        "spread": "numeric",
+        "funds_change_bp": "numeric",
+        "inverted": "int32",
+        "lag_funds": "numeric",
+        "lag_unemployment": "numeric",
+        "lag_inflation_pct": "numeric",
+        "lag_gdp_qoq_pct": "numeric",
+        "lag_spread": "numeric",
+        "continuous": "boolean",
+        "negative_equity": "boolean",
+        "excess_deposits": "boolean",
+        "asset_break": "boolean",
+        "loan_break": "boolean",
+        "efficiency_tail": "boolean",
+        "thin_lending": "boolean",
+        "balance_mix_break": "boolean",
+        "missing_total_assets": "boolean",
+        "missing_total_deposits": "boolean",
+        "missing_total_equity": "boolean",
+        "missing_net_loans": "boolean",
+        "missing_noncurrent_loans": "boolean",
+        "missing_credit_provisions_q": "boolean",
+        "missing_income_q": "boolean",
+        "missing_roa_pct": "boolean",
+        "missing_roe_pct": "boolean",
+        "missing_reported_nim_pct": "boolean",
+        "missing_noncurrent_pct": "boolean",
+        "missing_efficiency_pct": "boolean",
+        "missing_net_loans_deposits_pct": "boolean",
+        "missing_equity_to_assets_pct": "boolean",
+        "missing_cet1_pct": "boolean",
+        "missing_chargeoff_pct": "boolean",
+        "missing_log_assets": "boolean",
+        "missing_total_assets_qoq_pct": "boolean",
+        "missing_total_deposits_qoq_pct": "boolean",
+        "missing_net_loans_qoq_pct": "boolean",
+        "missing_total_assets_yoy_pct": "boolean",
+        "missing_total_deposits_yoy_pct": "boolean",
+        "missing_net_loans_yoy_pct": "boolean",
+        "missing_consecutive_n": "boolean",
+        "missing_lag_roa_pct": "boolean",
+        "missing_lag_noncurrent_pct": "boolean",
+        "missing_lag_reported_nim_pct": "boolean",
+        "missing_mean4_roa_pct": "boolean",
+        "missing_mean4_reported_nim_pct": "boolean",
+        "missing_sd4_roa": "boolean",
+        "missing_change_roa": "boolean",
+        "missing_change_noncurrent": "boolean",
+        "missing_funds": "boolean",
+        "missing_unemployment": "boolean",
+        "missing_inflation_pct": "boolean",
+        "missing_gdp_qoq_pct": "boolean",
+        "missing_spread": "boolean",
+        "missing_funds_change_bp": "boolean",
+        "missing_inverted": "boolean",
+        "missing_lag_funds": "boolean",
+        "missing_lag_unemployment": "boolean",
+        "missing_lag_inflation_pct": "boolean",
+        "missing_lag_gdp_qoq_pct": "boolean",
+        "missing_lag_spread": "boolean",
+        "missing_continuous": "boolean",
+        "missing_negative_equity": "boolean",
+        "missing_excess_deposits": "boolean",
+        "missing_asset_break": "boolean",
+        "missing_loan_break": "boolean",
+        "missing_efficiency_tail": "boolean",
+        "missing_thin_lending": "boolean",
+        "missing_balance_mix_break": "boolean"
+      },
+      "sha256": "e98de30a4c7fbed64f580886d9519f10b3079aff5f81f98d8c240634b39c229c"
+    },
+    "validation_labels.csv.gz": {
+      "rows": 37197,
+      "types": {
+        "cert": "int64",
+        "report_date": "date",
+        "outcome_date": "date",
+        "next_roa": "numeric",
+        "next_nim": "numeric",
+        "next_noncurrent": "numeric",
+        "profit_down": "boolean",
+        "quality_down": "boolean",
+        "both_down": "boolean"
+      },
+      "sha256": "304bea5f3af2e293162cebb4c877e00f26cb3fd5c3df50fb00560964e544254a"
+    },
+    "test_features.csv.gz": {
+      "rows": 30844,
+      "types": {
+        "cert": "int64",
+        "report_date": "date",
+        "eligible": "boolean",
+        "population": "text",
+        "asset_band": "text",
+        "run_id": "int64",
+        "total_assets": "numeric",
+        "total_deposits": "numeric",
+        "total_equity": "numeric",
+        "net_loans": "numeric",
+        "noncurrent_loans": "numeric",
+        "credit_provisions_q": "numeric",
+        "income_q": "numeric",
+        "roa_pct": "numeric",
+        "roe_pct": "numeric",
+        "reported_nim_pct": "numeric",
+        "noncurrent_pct": "numeric",
+        "efficiency_pct": "numeric",
+        "net_loans_deposits_pct": "numeric",
+        "equity_to_assets_pct": "numeric",
+        "cet1_pct": "numeric",
+        "chargeoff_pct": "numeric",
+        "log_assets": "numeric",
+        "total_assets_qoq_pct": "numeric",
+        "total_deposits_qoq_pct": "numeric",
+        "net_loans_qoq_pct": "numeric",
+        "total_assets_yoy_pct": "numeric",
+        "total_deposits_yoy_pct": "numeric",
+        "net_loans_yoy_pct": "numeric",
+        "consecutive_n": "int64",
+        "lag_roa_pct": "numeric",
+        "lag_noncurrent_pct": "numeric",
+        "lag_reported_nim_pct": "numeric",
+        "mean4_roa_pct": "numeric",
+        "mean4_reported_nim_pct": "numeric",
+        "sd4_roa": "numeric",
+        "change_roa": "numeric",
+        "change_noncurrent": "numeric",
+        "funds": "numeric",
+        "unemployment": "numeric",
+        "inflation_pct": "numeric",
+        "gdp_qoq_pct": "numeric",
+        "spread": "numeric",
+        "funds_change_bp": "numeric",
+        "inverted": "int32",
+        "lag_funds": "numeric",
+        "lag_unemployment": "numeric",
+        "lag_inflation_pct": "numeric",
+        "lag_gdp_qoq_pct": "numeric",
+        "lag_spread": "numeric",
+        "continuous": "boolean",
+        "negative_equity": "boolean",
+        "excess_deposits": "boolean",
+        "asset_break": "boolean",
+        "loan_break": "boolean",
+        "efficiency_tail": "boolean",
+        "thin_lending": "boolean",
+        "balance_mix_break": "boolean",
+        "missing_total_assets": "boolean",
+        "missing_total_deposits": "boolean",
+        "missing_total_equity": "boolean",
+        "missing_net_loans": "boolean",
+        "missing_noncurrent_loans": "boolean",
+        "missing_credit_provisions_q": "boolean",
+        "missing_income_q": "boolean",
+        "missing_roa_pct": "boolean",
+        "missing_roe_pct": "boolean",
+        "missing_reported_nim_pct": "boolean",
+        "missing_noncurrent_pct": "boolean",
+        "missing_efficiency_pct": "boolean",
+        "missing_net_loans_deposits_pct": "boolean",
+        "missing_equity_to_assets_pct": "boolean",
+        "missing_cet1_pct": "boolean",
+        "missing_chargeoff_pct": "boolean",
+        "missing_log_assets": "boolean",
+        "missing_total_assets_qoq_pct": "boolean",
+        "missing_total_deposits_qoq_pct": "boolean",
+        "missing_net_loans_qoq_pct": "boolean",
+        "missing_total_assets_yoy_pct": "boolean",
+        "missing_total_deposits_yoy_pct": "boolean",
+        "missing_net_loans_yoy_pct": "boolean",
+        "missing_consecutive_n": "boolean",
+        "missing_lag_roa_pct": "boolean",
+        "missing_lag_noncurrent_pct": "boolean",
+        "missing_lag_reported_nim_pct": "boolean",
+        "missing_mean4_roa_pct": "boolean",
+        "missing_mean4_reported_nim_pct": "boolean",
+        "missing_sd4_roa": "boolean",
+        "missing_change_roa": "boolean",
+        "missing_change_noncurrent": "boolean",
+        "missing_funds": "boolean",
+        "missing_unemployment": "boolean",
+        "missing_inflation_pct": "boolean",
+        "missing_gdp_qoq_pct": "boolean",
+        "missing_spread": "boolean",
+        "missing_funds_change_bp": "boolean",
+        "missing_inverted": "boolean",
+        "missing_lag_funds": "boolean",
+        "missing_lag_unemployment": "boolean",
+        "missing_lag_inflation_pct": "boolean",
+        "missing_lag_gdp_qoq_pct": "boolean",
+        "missing_lag_spread": "boolean",
+        "missing_continuous": "boolean",
+        "missing_negative_equity": "boolean",
+        "missing_excess_deposits": "boolean",
+        "missing_asset_break": "boolean",
+        "missing_loan_break": "boolean",
+        "missing_efficiency_tail": "boolean",
+        "missing_thin_lending": "boolean",
+        "missing_balance_mix_break": "boolean"
+      },
+      "sha256": "d267f5b9f2d5e0d31c8b24ecfbfed7ff96928a844f483435aaa8ac719a96180d"
+    }
+  },
+  "fdic": [
+    [
+      "2015-03-31",
+      "d6b7eefe-a16a-4c7e-a911-2b10d306b19f",
+      "legacy_partial"
+    ],
+    [
+      "2015-06-30",
+      "6f3bc7a0-6d05-44bf-9d9e-ce16e62f17b4",
+      "legacy_partial"
+    ],
+    [
+      "2015-09-30",
+      "a6497268-0b44-4d07-9b4d-37b4de763136",
+      "legacy_partial"
+    ],
+    [
+      "2015-12-31",
+      "70b9d6d1-19ce-4481-b4e8-19781f704e5d",
+      "legacy_partial"
+    ],
+    [
+      "2016-03-31",
+      "c8c58cfb-40d7-4e18-93aa-3a5367d5ac10",
+      "legacy_partial"
+    ],
+    [
+      "2016-06-30",
+      "6d590c13-b0b8-4d40-b98b-17f78c14216a",
+      "legacy_partial"
+    ],
+    [
+      "2016-09-30",
+      "63fb6085-42d0-4365-861d-750e1450974a",
+      "legacy_partial"
+    ],
+    [
+      "2016-12-31",
+      "4bb11000-cb45-4aad-8fc5-e131000a7c4d",
+      "legacy_partial"
+    ],
+    [
+      "2017-03-31",
+      "b5808431-8a5a-42c5-a81f-2b3f4a9bb6f2",
+      "legacy_partial"
+    ],
+    [
+      "2017-06-30",
+      "cd82f7b5-670e-43cf-9a56-4a3f404de861",
+      "legacy_partial"
+    ],
+    [
+      "2017-09-30",
+      "022fae86-82fc-45e4-ae9a-0c434de5e33a",
+      "legacy_partial"
+    ],
+    [
+      "2017-12-31",
+      "f7a64699-e359-4769-a19c-ebdf7190f07b",
+      "legacy_partial"
+    ],
+    [
+      "2018-03-31",
+      "ace5897a-1387-475b-9316-0df7f54befdc",
+      "legacy_partial"
+    ],
+    [
+      "2018-06-30",
+      "72d9a902-987e-4bd0-90e2-6589bec231a9",
+      "legacy_partial"
+    ],
+    [
+      "2018-09-30",
+      "5cd441e3-6a14-489e-81ae-66beae41ecfb",
+      "legacy_partial"
+    ],
+    [
+      "2018-12-31",
+      "e07079dd-0f87-4202-a4c0-0c0567cc3120",
+      "legacy_partial"
+    ],
+    [
+      "2019-03-31",
+      "51ab13e3-899a-4941-a4e4-b828ff733735",
+      "legacy_partial"
+    ],
+    [
+      "2019-06-30",
+      "7b367b6c-855a-4e13-a9b9-8fa2f2d01685",
+      "legacy_partial"
+    ],
+    [
+      "2019-09-30",
+      "e09a0335-3c4d-4eda-bfa1-cec5b183775a",
+      "legacy_partial"
+    ],
+    [
+      "2019-12-31",
+      "d577bdf4-facd-4701-b3af-b38444af1782",
+      "legacy_partial"
+    ],
+    [
+      "2020-03-31",
+      "bcd97886-b763-4de2-94c3-0007857e57d9",
+      "legacy_partial"
+    ],
+    [
+      "2020-06-30",
+      "efcb4d5e-f270-48c4-acf0-7fa0e629ce9e",
+      "legacy_partial"
+    ],
+    [
+      "2020-09-30",
+      "3be78c4a-ebe3-4a39-8afd-56fb66ac1be3",
+      "legacy_partial"
+    ],
+    [
+      "2020-12-31",
+      "3f529a30-8c6e-4747-9938-56f36cf78ca5",
+      "legacy_partial"
+    ],
+    [
+      "2021-03-31",
+      "29330efc-071b-4bfa-8bfd-0c708398fcc5",
+      "legacy_partial"
+    ],
+    [
+      "2021-06-30",
+      "ce50c02d-2c4f-4a49-9dd5-8a57f2caa4b5",
+      "legacy_partial"
+    ],
+    [
+      "2021-09-30",
+      "7fbfd830-b382-49fc-9517-97f706ea474f",
+      "legacy_partial"
+    ],
+    [
+      "2021-12-31",
+      "72143ace-507b-443c-8a1c-ab1612a0a22c",
+      "legacy_partial"
+    ],
+    [
+      "2022-03-31",
+      "e0bd4ce0-0af9-4796-a682-ec59873f3516",
+      "legacy_partial"
+    ],
+    [
+      "2022-06-30",
+      "125ca07f-aa75-4e8e-a1cc-eb92be454aef",
+      "legacy_partial"
+    ],
+    [
+      "2022-09-30",
+      "d2ac0b93-4f5e-4f57-89ab-65056a949c2a",
+      "legacy_partial"
+    ],
+    [
+      "2022-12-31",
+      "7e7aa12e-909d-452e-bf84-fcfb5f857deb",
+      "legacy_partial"
+    ],
+    [
+      "2023-03-31",
+      "779a8f80-8ad2-41fe-84b7-5ff5ca4c500b",
+      "legacy_partial"
+    ],
+    [
+      "2023-06-30",
+      "7619f671-e8a2-4428-b71c-1fad86b0940f",
+      "legacy_partial"
+    ],
+    [
+      "2023-09-30",
+      "972346d3-9076-43ca-b8eb-c577d9100a4e",
+      "legacy_partial"
+    ],
+    [
+      "2023-12-31",
+      "b8c85a77-1edd-4d35-94b0-a275b358797e",
+      "legacy_partial"
+    ],
+    [
+      "2024-03-31",
+      "906942df-3e20-4e52-a0d9-1407ef477f68",
+      "legacy_partial"
+    ],
+    [
+      "2024-06-30",
+      "394eceaa-c828-43fd-a1c9-a8084259d11d",
+      "legacy_partial"
+    ],
+    [
+      "2024-09-30",
+      "d122a401-0696-49c1-8adf-559a90e77dfe",
+      "legacy_partial"
+    ],
+    [
+      "2024-12-31",
+      "ef875244-b627-491e-82a8-448207262ef1",
+      "legacy_partial"
+    ],
+    [
+      "2025-03-31",
+      "ffc3afaa-3d72-46f9-ac5f-b4ca0f433ef3",
+      "legacy_partial"
+    ],
+    [
+      "2025-06-30",
+      "305d110e-a83c-46c7-8ff8-6134e64be3ca",
+      "legacy_partial"
+    ],
+    [
+      "2025-09-30",
+      "db3b5ba4-cd8b-42b4-b339-fab0e47779ee",
+      "legacy_partial"
+    ],
+    [
+      "2025-12-31",
+      "36eaebc9-12f5-4288-8fe6-3e2bc11e1317",
+      "legacy_partial"
+    ],
+    [
+      "2026-03-31",
+      "489ff4a8-7492-4632-8917-c895510b12ba",
+      "legacy_partial"
+    ],
+    [
+      "2026-06-30",
+      "80a3468a-aa01-4e86-b6fc-331c57180a4d",
+      "legacy_partial"
+    ],
+    [
+      "2026-09-30",
+      "870a8421-3d1f-40b1-858c-29b05946200e",
+      "legacy_partial"
+    ]
+  ],
+  "macro": [
+    [
+      1,
+      "fred",
+      "2026-12-29 20:13:48.015123+00"
+    ]
+  ]
+}

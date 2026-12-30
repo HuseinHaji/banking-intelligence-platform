@@ -1,0 +1,97 @@
+{
+  "timestamp": "20261230T031914Z",
+  "code": "6.4.0",
+  "sources": {
+    "research/reserved/run.py": "ec12f5ee7b32daefea36f07c7249625294f2bd4c7e15316b212685731e53ee57",
+    "research/reserved/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/reserved/test_reserved.py": "b9dd06c1969bdb83853b6c6bf33170e86c9f6713ab2e37700f4e60384885830a",
+    "research/reserved/verify.py": "c0e1c23afe50733b2ddd3e2b26e0d46bd9157e7df8d12b31a8cde3096da4c660",
+    "research/ml/core.py": "a9e0b1c0f3b8ea9e71054a178b6cb18c686b3cc14653aeb5c89eea4e24f1b2c1",
+    "research/ml/evaluate.py": "1073911918e5e8309312697ef944a0b98703c607b639229000b564218fdade80",
+    "research/ml/tables/model_selection.json": "8f133d2acf2a9f5234bd2eb2b407aba1e8c72865b5a258e9223469b3edba7c37",
+    "research/ml/tables/register.csv": "9496a0236d55bc3e0027de75f0825db3b79099144c81fcb60a039663be2c6c7e",
+    "research/ml/tables/experiments.json": "abfd9a049a06a16c69d6b03c014b3a066d569a8c8af64d17c04039fac0411b02",
+    "research/ml/tables/thresholds.csv": "161e962f57a19693fd029def64ea8f0b5bb00635d51d11e2b8173ce6445d012f",
+    "research/ml/tables/classification.csv": "7a952a94597241e60a930a32b107f7f018d5d90051fe91dbce8de3d9f50e1350",
+    "research/ml/tables/regression.csv": "a2daee94d51d4209d27d1a0c1df7b885b23103aacb5812503c75dcbacd0d7ac8",
+    "research/ml/tables/business.csv": "5dafa048a73e11bd2c5f46e491987a64c6b1f086fbaaa1afa9587417909961f3",
+    "research/ml/tables/capacity.csv": "47042b126034f6b34a69eb90bfad9379fb082cfbde586bc5cd2b97d16fe3cbe9",
+    "docs/phase63/README.md": "fa7cce41d04df2d94545b00d813faaec8796da2b18bce0272584a497891cf469",
+    "docs/phase63/plan.md": "1c485a2891a86d35786b434c70aa538e2e6c1551491d57203ac89f617f19e1c5",
+    "research/outputs/6.2b.1/manifest.json": "b0fa5cb280d0b9f5a0a3d7f884873454c960364ebd31266ee2a9193def48c93f"
+  },
+  "artifacts": [
+    {
+      "target": "both_down",
+      "name": "boost_compact",
+      "sha256": "354819ea8a5c9e5987ab231e184a634083dd3c6ddba66b3bea035c5844e41540",
+      "path": "ml63/both_down_boost_compact.joblib"
+    },
+    {
+      "target": "both_down",
+      "name": "prevalence_compact",
+      "sha256": "9a7733e9440c355f83cce4fe4f180479dbb638990a090a0c3feb15481cf5c61c",
+      "path": "ml63/both_down_prevalence_compact.joblib"
+    },
+    {
+      "target": "both_down",
+      "name": "rule_compact",
+      "sha256": "cf01763e47d72b298d277d7d606c8ec0d86cdc5f2f572f70569d89ac6a429fd1",
+      "path": "ml63/both_down_rule_compact.joblib"
+    },
+    {
+      "target": "both_down",
+      "name": "logit_compact",
+      "sha256": "af23da7cbedbb21bfb6cf30a035a02cb395d0db21956d1e239acacf92b07cc3d",
+      "path": "ml63/both_down_logit_compact.joblib"
+    },
+    {
+      "target": "profit_down",
+      "name": "boost_full",
+      "sha256": "9af498ae1a5be775d8ee7d5221d609b53ce10d3b16439671e0039c32f1d8e0c6",
+      "path": "ml63/profit_down_boost_full.joblib"
+    },
+    {
+      "target": "quality_down",
+      "name": "boost_compact",
+      "sha256": "e729d99bdbd3496ea96ab4dd1fdf15721930a6541af18d453c72906e04fee5ef",
+      "path": "ml63/quality_down_boost_compact.joblib"
+    },
+    {
+      "target": "next_nim",
+      "name": "persist_compact",
+      "sha256": "886e107e2430b9b5cd81f64e52964d12dc5b45a6f12b6ff3b06e92c334479dde",
+      "path": "ml63/next_nim_persist_compact.joblib"
+    },
+    {
+      "target": "next_nim",
+      "name": "mean_compact",
+      "sha256": "e25829721cad52923b8ffc6b2a04f45dd5485723f75f5e649d3cd53571d1ea36",
+      "path": "ml63/next_nim_mean_compact.joblib"
+    },
+    {
+      "target": "next_noncurrent",
+      "name": "persist_compact",
+      "sha256": "3abf6675c675b9364a5039747ef2691f95fe0de1a9f9407d09277d4f3a98a16b",
+      "path": "ml63/next_noncurrent_persist_compact.joblib"
+    },
+    {
+      "target": "next_noncurrent",
+      "name": "mean_compact",
+      "sha256": "0ed78362b4f12c20fec5a05b0554c2e557a03efa4a7d9a4a292e8a78b2ef8fd9",
+      "path": "ml63/next_noncurrent_mean_compact.joblib"
+    },
+    {
+      "target": "next_roa",
+      "name": "persist_compact",
+      "sha256": "df33c52eab9ee297442aa4995b9b2bd1462247795b7066e8a4f1b743b1471c63",
+      "path": "ml63/next_roa_persist_compact.joblib"
+    },
+    {
+      "target": "next_roa",
+      "name": "mean_compact",
+      "sha256": "0be917284fa7ecaa12abed1ffabdae2d30a79be1012adadb5683b7a2eedb4e3f",
+      "path": "ml63/next_roa_mean_compact.joblib"
+    }
+  ]
+}

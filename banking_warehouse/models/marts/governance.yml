@@ -1,0 +1,38 @@
+version: 2
+models:
+  - name: int_bound_source
+    description: FDIC BankFind enrichment matched to the selected raw run. Legacy records have partial vintage assurance.
+    columns:
+      - {name: binding, description: Same payload or explicitly pinned legacy run.}
+      - {name: ingestion_run_id, description: Successful raw publication identifier from the FDIC ingestion ledger.}
+  - name: mart_validation
+    description: One method comparison per bank-quarter and metric. FDIC owns reported measures. The project owns local calculations and review thresholds.
+    columns:
+      - {name: cert, description: FDIC institution certificate.}
+      - {name: report_date, description: Financial quarter end.}
+      - {name: metric, description: Income in USD thousands or annualized ROA/ROE/net charge-off percentages.}
+      - {name: calc, description: YTD difference or 400 times quarter flow over consecutive endpoint mean.}
+      - {name: official, description: BankFind NETINCQ or ROAQ or ROEQ or NTLNLSQR.}
+      - {name: preferred, description: Official series only. No fallback across incompatible methods.}
+      - {name: metric_source, description: FDIC or unavailable.}
+      - {name: validation_status, description: Evidence grade for the arithmetic comparison.}
+      - {name: discrepancy, description: Null when unpaired. True above tolerance.}
+      - {name: relative_difference, description: Absolute difference divided by absolute nonzero reported amount.}
+      - {name: absolute_difference, description: USD thousands or percentage points.}
+      - {name: tolerance, description: Zero for income and 0.005 percentage points for published ratios.}
+      - {name: evidence, description: Flows and balances available for attribution.}
+      - {name: materiality, description: Sign reversal or precision exception. No economic loss threshold implied.}
+      - {name: suspected_cause, description: Arithmetic component or review hypothesis.}
+  - name: mart_monitor
+    description: Quarterly quality by control. Coverage for comparisons measures paired values. Other controls cover all facts.
+    columns:
+      - {name: affected, description: Affected records or absolute row-count difference.}
+      - {name: severity, description: Critical blocks preview. Other categories are retained for review.}
+      - {name: affected_change, description: Difference in count since previous available quarter.}
+      - {name: coverage_pct, description: Percentage of rows checked or paired.}
+  - name: mart_sensitivity
+    description: Consecutive ROA decline and noncurrent ratio increase. Both inputs required per method.
+    columns:
+      - {name: calculated, description: Unrounded calculated series.}
+      - {name: reported, description: FDIC ROAQ and NCLNLSR.}
+      - {name: rounded, description: Local ROA rounded to two decimals before comparison.}

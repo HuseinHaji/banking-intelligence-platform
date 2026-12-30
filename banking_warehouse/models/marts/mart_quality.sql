@@ -1,0 +1,16 @@
+select report_date,count(*) as banks,
+ count(*) filter(where not directory_match) as unmatched,
+ count(*) filter(where total_equity is null) as no_equity,
+ count(*) filter(where net_income_ytd is null) as no_income,
+ count(*) filter(where cet1_pct is null) as no_cet1,
+ count(*) filter(where total_equity<0) as negative_equity,
+ count(*) filter(where total_deposits>total_assets) as excess_deposits,
+ count(*) filter(where net_income_q<>reported_income_q) as income_differences,
+ count(*) filter(where abs(roa_pct-reported_roa_pct)>0.005) as roa_differences,
+ count(*) filter(where abs(roe_pct-reported_roe_pct)>0.005) as roe_differences,
+ count(*) filter(where abs(chargeoff_pct-reported_chargeoff_pct)>0.005) as chargeoff_differences,
+ count(*) filter(where gap_after) as gaps_following,
+ count(*) filter(where quarter>1 and consecutive is not true) as missing_prior,
+ count(*) filter(where population='unknown') as unclassified,
+ count(*) filter(where abs(total_assets-total_liabilities-total_equity)>1) as imbalance
+from {{ ref('mart_bank_kpis') }} group by report_date

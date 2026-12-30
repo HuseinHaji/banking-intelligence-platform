@@ -1,0 +1,70 @@
+# Environments and secrets
+.venv*/
+venv*/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python and tools
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+# Generated data and artifacts
+data/raw/
+logs/
+*.log
+banking_warehouse/target/
+banking_warehouse/dbt_packages/
+banking_warehouse/logs/
+# Database exports
+*.dump
+*.backup
+*.sql.gz
+*.sqlite
+*.sqlite3
+.DS_Store
+macro_warehouse/target/
+macro_warehouse/logs/
+.user.yml
+.airflow-local/
+
+.venv-research/
+research/outputs/
+research/dbt/.user.yml
+.ipynb_checkpoints/
+research/dbt/target/
+research/dbt/logs/
+
+.venv-dashboard/
+dashboard/reviewer*.csv.gz
+
+# Private configuration, local exports and runtime state
+.streamlit/secrets.toml
+secrets.*
+.pgpass
+*.p12
+*.pfx
+*.db
+*.bak
+*.tar.gz
+*.parquet
+*.joblib
+*.pkl
+*.csv.gz
+data/
+.idea/
+.vscode/
+!hosted/fdic.csv.gz
+
+# Local research outputs excluded from the public edition
+*.ipynb
+*.pdf
+*.png
+*.tex
+research/tables/
+research/econ/tables/
+research/finalize/tables/
+docs/phase4/*.csv

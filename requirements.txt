@@ -1,0 +1,6 @@
+# Python 3.11; Airflow is installed separately.
+requests==2.32.4
+psycopg[binary]==3.2.9
+dbt-core==1.9.10
+dbt-postgres==1.9.1
+pytest==8.4.1

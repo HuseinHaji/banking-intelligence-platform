@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: dim_bank
+    description: Latest available institutional attributes.
+    columns:
+      - name: cert
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_reporting_date
+    description: Quarterly financial reporting dates.
+    columns:
+      - name: report_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_bank_financials
+    description: One financial record per bank and reporting date.
+
+    columns:
+      - name: cert
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_bank')
+              field: cert
+
+      - name: report_date
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_reporting_date')
+              field: report_date
+  - name: mart_bank_kpis
+    description: Bank-quarter performance with annualized quarterly returns and consecutive growth.
+    columns:
+      - name: population
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['insured_candidate','foreign_branch','uninsured','unknown']
+  - name: mart_population
+    description: Concentration and CET1 availability by quarter and historical reporting scope.
+  - name: mart_quality
+    description: Coverage and exception counts per reporting quarter.
+  - name: mart_peers
+    description: Cross-sectional rankings and consecutive changes by certificate.
+
+  - name: mart_profitability
+    description: Quarterly profitability and rolling net income. Returns use consecutive endpoint averages.
+  - name: mart_funding_capital
+    description: Net loan funding, leverage and reported CET1 availability.
+  - name: mart_asset_quality
+    description: Adjusted gross loan quality, credit costs and annualized loss rates.
+  - name: int_financial_periods
+    description: Calendar adjacency, prior values and optional reporting-date BankFind attributes.

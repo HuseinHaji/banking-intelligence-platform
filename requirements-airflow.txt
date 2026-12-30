@@ -1,0 +1,2 @@
+# Install separately with the official Python 3.11 constraints; see README.
+apache-airflow==3.0.6

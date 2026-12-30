@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: fdic
+    schema: raw
+
+    tables:
+      - name: bank_institutions
+      - name: bank_financials
+      - name: ingestion_runs
+  - name: historical
+    schema: phase3_input
+    tables:
+      - name: supplement
+      - name: legacy_binding

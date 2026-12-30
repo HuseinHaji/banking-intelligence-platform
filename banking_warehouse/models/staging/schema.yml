@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_bank_institutions
+    description: Cleaned FDIC institutional records.
+
+    columns:
+      - name: cert
+        description: FDIC certificate number.
+        data_tests:
+          - not_null
+
+  - name: stg_bank_financials
+    description: Cleaned quarterly financial records.
+
+    columns:
+      - name: cert
+        data_tests:
+          - not_null
+
+      - name: report_date
+        data_tests:
+          - not_null
+
+      - name: total_assets
+        data_tests:
+          - not_null

@@ -1,0 +1,28 @@
+#!/bin/bash
+set -eu
+umask 077
+cd "$(dirname "$0")/.."
+export PROJECT_DIR="$PWD"
+export AIRFLOW_HOME="$PWD/.airflow-local"
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/orchestration/dags"
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+export AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=True
+export AIRFLOW__CORE__PARALLELISM=1
+export AIRFLOW__API__HOST=127.0.0.1
+export AIRFLOW__API__PORT=18080
+export AIRFLOW__CORE__EXECUTION_API_SERVER_URL=http://127.0.0.1:18080/execution/
+export AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK=True
+export AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS=operator:admin
+export AIRFLOW__DATABASE__SQL_ALCHEMY_CONN="sqlite:///$AIRFLOW_HOME/airflow.db"
+export PIPELINE_PYTHON="${PIPELINE_PYTHON:-$PWD/.venv-history/bin/python}"
+export PATH="$PWD/.venv-orchestrator/bin:$PATH"
+mkdir -p "$AIRFLOW_HOME"
+set -a
+source .env.history
+set +a
+case "$1" in
+  start) exec airflow standalone >>"$AIRFLOW_HOME/services.log" 2>&1 ;;
+  health) curl -fsS http://127.0.0.1:18080/api/v2/monitor/health
+          airflow jobs check --job-type SchedulerJob --local ;;
+  *) exec airflow "$@" ;;
+esac
