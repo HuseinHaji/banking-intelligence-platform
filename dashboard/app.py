@@ -1,19 +1,40 @@
 """Local Streamlit dashboard. Run from repository root with python -m streamlit."""
 import pandas as pd
+from base64 import b64encode
 import os
 import plotly.graph_objects as go
 import streamlit as st
 from dashboard import data as db
 
-st.set_page_config(page_title='Banking Intelligence',page_icon='🏦',layout='wide')
-st.markdown("""<style>
-.block-container{padding-top:2.9rem;max-width:1450px}
-[data-testid="stMetric"]{border:1px solid #879da65c;border-radius:12px;padding:14px}
-[data-testid="stMetricValue"]{font-variant-numeric:tabular-nums;font-size:1.75rem}
-.eyebrow{font:700 .76rem system-ui;letter-spacing:.14em;color:#078477;margin:14px 0 2px}
-@media(max-width:650px){.block-container{padding:3.3rem 1rem 2rem}h1{font-size:1.8rem}}
-</style>""",unsafe_allow_html=True)
-colors=['#087e74','#3573b4','#b76119','#7655a4']
+from math import sin, exp
+from pathlib import Path
+
+st.set_page_config(page_title="Banking Intelligence", page_icon="◩", layout="wide")
+st.html(f"<style>{Path(__file__).with_name('design.css').read_text()}</style>")
+colors=['#56e2c2','#80aaff','#ffbe79','#bc99ff']
+
+
+def artwork(svg):
+    svg=svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ',1)
+    return '<img alt="" src="data:image/svg+xml;base64,'+b64encode(svg.encode()).decode()+'">'
+
+
+def heading(page, description):
+    # Abstract contour illustration, independent of all financial series.
+    lines=[]
+    for j in range(38):
+        def y(x):
+            return 110 + j*2 - 88*exp(-((x-440-j*4)/126)**2) + 32*sin(x/67+j/14)
+        path=' '.join(f'{x},{y(x):.1f}' for x in range(0,711,10))
+        lines.append(f'<polyline points="{path}" stroke="url(#ink)" opacity="{.92-j*.016}"/>')
+    wave=artwork(f"""<svg aria-hidden="true" viewBox="0 0 700 180" preserveAspectRatio="none" fill="none">
+    <defs><linearGradient id="ink"><stop stop-color="#637cff"/><stop offset=".7" stop-color="#4ef4ca"/><stop offset="1" stop-color="#4ca7ff"/></linearGradient></defs>
+    {''.join(lines)}</svg>""")
+    st.html(f"""<div class="hero">{wave}
+    <span>United States &nbsp; / &nbsp; Banking research</span>
+    <h1>{page}</h1><p>{description}</p></div>""")
+
+
 load=st.cache_data(ttl=600,max_entries=1,show_spinner='Reading reporting history…')(db.source)
 status=st.cache_data(ttl=60,show_spinner=False)(db.status)
 
@@ -26,13 +47,27 @@ def fmt(x,pattern='.2f',suffix='%',prefix=''):
     return '—' if pd.isna(x) else prefix+format(x,pattern)+suffix
 
 
-def cards(items):
-    for col,(label,value) in zip(st.columns(len(items)),items):
-        col.metric(label,value)
+def cards(items, history=None):
+    with st.container(key="kpis"):
+        for i,(col,(label,value)) in enumerate(zip(st.columns(len(items)),items)):
+            series = history.iloc[:,i] if history is not None else None
+            spark = series.tolist() if series is not None and len(series)>1 and series.notna().all() else None
+            with col.container(border=True):
+                st.metric(label,value)
+                if spark:
+                    low=min(spark)
+                    span=max(spark)-low or 1
+                    points=' '.join(f'{200*j/(len(spark)-1):.1f},{34-30*(v-low)/span:.1f}' for j,v in enumerate(spark))
+                    st.html('<div class="spark">'+artwork(f'<svg viewBox="0 0 200 38" preserveAspectRatio="none"><polyline points="{points}" stroke="{colors[i]}" stroke-width="2" fill="none"/></svg>')+'</div>')
 
 
-def chart(title,frame,unit,kind='line',height=330):
-    st.subheader(title)
+def chart(title,frame,unit,kind='line',height=305):
+    with st.container(border=True):
+        st.subheader(title)
+        plot(frame,unit,kind,height)
+
+
+def plot(frame,unit,kind,height):
     if frame.empty or frame.isna().all().all():
         st.info('No reported values for this selection.')
         return
@@ -44,11 +79,17 @@ def chart(title,frame,unit,kind='line',height=330):
             fig.add_bar(**kw,marker_color=colors[i%4])
         else:
             fig.add_scatter(**kw,mode='lines+markers',connectgaps=False,
-                line=dict(color=colors[i%4],width=2.6,dash='dot' if i==1 else 'solid'),marker_size=5)
-    fig.update_layout(height=height,margin=dict(l=0,t=12,r=8,b=0),barmode='stack',
-        legend=dict(orientation='h',y=-.25),hovermode='x unified',showlegend=len(frame.columns)>1,
-        yaxis_title=unit,xaxis_title='Quarter end',xaxis_tickformat='%b %y')
-    st.plotly_chart(fig,use_container_width=True,config={'displayModeBar':False,'responsive':True})
+                line=dict(color=colors[i%4],width=2.4,dash='dot' if i==1 else 'solid'),marker_size=5)
+    if kind=='line' and len(frame.columns)==1 and frame.notna().all().all() and len(frame)>1:
+        fig.update_traces(fill='tozeroy' if frame.min().min()>=0 else None,
+                          fillcolor='rgba(86,226,194,.08)',marker_size=4)
+    fig.update_layout(height=height,margin=dict(l=56,t=12,r=20,b=40),barmode='stack',
+        paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',
+        font=dict(color='#c7d7e9',size=13),hoverlabel=dict(bgcolor='#142940',font_color='#ffffff'),
+        legend=dict(orientation='h',y=-.22),hovermode='x unified',showlegend=len(frame.columns)>1,
+        yaxis=dict(automargin=True,tickformat=',.3~f',title=unit,gridcolor='#25354a',zerolinecolor='#425169',nticks=6),
+        xaxis=dict(automargin=True,tickmode='array' if len(frame)==1 else 'auto',tickvals=list(frame.index) if len(frame)==1 else None,showgrid=False,tickformat='%b %y',nticks=5,range=[frame.index.min(),frame.index.max()] if len(frame)>1 and kind=='line' else None))
+    st.plotly_chart(fig,theme=None,use_container_width=True,config={'displayModeBar':False,'responsive':True})
 
 
 def table(frame):
@@ -57,9 +98,9 @@ def table(frame):
 
 def overview(a,s):
     last=s.iloc[-1]
-    st.markdown('**Quarter-end snapshot · '+quarter(s.index[-1])+'**')
+    st.html(f'<div class="section">Quarter end &nbsp; / &nbsp; {quarter(s.index[-1])}</div>')
     cards([('Reporting institutions',fmt(last.institutions,',.0f','')),('Assets · USD',fmt(last.trillions, suffix='T',prefix='$')),
-           ('Median ROA',fmt(last.roa_pct)),('Median noncurrent',fmt(last.noncurrent_pct))])
+           ('Median ROA',fmt(last.roa_pct)),('Median noncurrent',fmt(last.noncurrent_pct))], s[['institutions','trillions','roa_pct','noncurrent_pct']])
     c,d=st.columns([3,2])
     with c:
         chart('Sector assets',s[['trillions']].rename(columns={'trillions':'Assets'}),'USD trillions')
@@ -67,14 +108,21 @@ def overview(a,s):
         chart('Top ten asset share',s[['top10']].rename(columns={'top10':'Share'}),'% of assets')
     c,d=st.columns(2)
     with c:
-        band=a.groupby(['report_date','asset_band']).size().unstack()
+        band=a.groupby(['report_date','asset_band']).size().unstack(fill_value=0).reindex(s.index)
         chart('Institutions by size',band,'Certificates','bar')
         st.caption('Nominal asset bands in USD billions. A certificate counts once per quarter.')
     with d:
         k=st.selectbox('Median financial indicator',db.RATIOS,format_func=db.RATIOS.get,index=2)
         chart(db.RATIOS[k],s[[k]].rename(columns=db.RATIOS),'%')
         st.caption('Equal-weight median of reporting institutions with a known value.')
-    st.caption('Assets sum quarter-end balances. Concentration uses the ten largest certificates in the selected population each quarter. No holding-company consolidation.')
+    with st.expander("Explore the size distribution in 3D"):
+        st.caption("Rotate the view to compare bank counts by asset band. The 2D chart above shows the same counts. Missing quarters are blank.")
+        import streamlit.components.v1 as components
+        values = band.reindex(s.index).copy()
+        values.index = [quarter(t) for t in values.index]
+        components.html(Path(__file__).with_name("depth.html").read_text().replace(
+            "__COUNTS__", values.to_json(orient="split")),height=385)
+    st.caption('Sparklines show each metric across the selected quarters on independent scales. Assets sum quarter-end balances. Concentration uses the ten largest certificates in the selected population each quarter. No holding-company consolidation.')
 
 
 def explorer(a,calendar):
@@ -109,8 +157,8 @@ def macro(a,s):
             ("GDPC1", "Real GDP · BEA"),
             ("T10Y2Y", "10Y minus 2Y Treasury spread · Federal Reserve Bank of St. Louis"),
         ]:
-            st.markdown(f"- [{label}](https://fred.stlouisfed.org/series/{code})")
-        st.caption("External series have their own date ranges and revisions. Dashboard filters apply only to bank data.")
+            st.link_button(f"{code}   ·   {label}   ↗", f"https://fred.stlouisfed.org/series/{code}",width="stretch")
+        st.caption("External series have their own date ranges and revisions. No macroeconomic observations are included here.")
         return
     z=a.drop_duplicates('report_date').set_index('report_date')[list(db.MACRO)].reindex(s.index)
     cards([(v,fmt(z[k].iloc[-1],suffix=' pp' if k=='spread' else '%')) for k,v in db.MACRO.items()])
@@ -127,7 +175,7 @@ def macro(a,s):
 
 
 def evaluation():
-    st.info('Retrospective research only · frozen release 6.3.1 · reserved period consumed. No live scoring or operational decisions.')
+    st.info('Frozen release 6.3.1 · Retrospective research only. No live bank failure or default predictions.')
     st.write('Joint deterioration requires an ROA decline of at least 25 basis points **and** a rise of at least 25 basis points in noncurrent loan share at the exact next quarter.')
     try:
         main,cap,q=db.results()
@@ -162,7 +210,7 @@ def evaluation():
 
 
 def quality(a,full):
-    st.write(f"Warehouse reporting range · {quarter(full.report_date.min())} – {quarter(full.report_date.max())}")
+    st.write(f"Snapshot reporting range · {quarter(full.report_date.min())} – {quarter(full.report_date.max())}")
     try:
         row=None if db.snapshot() else status()
     except Exception:
@@ -188,17 +236,22 @@ def quality(a,full):
 
 def main():
     pages=['Sector overview','Bank explorer','Macro context','Model evaluation','Data quality']
-    with st.sidebar:
-        st.markdown('### Banking Intelligence')
-        page=st.radio('Workspace',pages)
-        if st.button('Refresh data',width='stretch'):
-            load.clear()
-            status.clear()
-        if db.snapshot():
-            st.info('Offline FDIC snapshot' if not db.MACRO else 'Offline snapshot · '+pd.Timestamp(os.path.getmtime(db.snapshot()),unit='s').strftime('%Y-%m-%d') if os.path.isfile(db.snapshot()) else 'Missing snapshot')
-        st.caption('Retrospective research only. No operational failure or default prediction. Model results are fixed.' if not db.MACRO else 'Local research workspace · PostgreSQL reads cached for 10 minutes. Recorded model results are independent of warehouse filters.')
-    st.markdown('<div class="eyebrow">US BANKING  /  QUARTERLY RESEARCH</div>',unsafe_allow_html=True)
-    st.title(page)
+    logo=artwork("""<svg aria-hidden="true" viewBox="0 0 36 36">
+    <path fill="#53e5c4" d="M1 17L9 12V34H1ZM13 10L21 5V34H13ZM25 5L33 0V34H25Z"/>
+    </svg>""")
+    st.html(f"""<div class="brand">{logo}Banking Intelligence<small>FDIC &nbsp; / &nbsp; QUARTERLY EDITION</small></div>""")
+    with st.container(key="nav"):
+        page=st.radio("Workspace",pages,horizontal=True,label_visibility="collapsed")
+    descriptions=[
+        "Explore the balance sheets and performance of US banks.",
+        "Track a bank over time and compare it with peers.",
+        "Explore original economic series from FRED." if not db.MACRO else "Compare economic and banking indicators.",
+        "Retrospective research on joint financial deterioration.",
+        "Inspect reporting coverage and indicator definitions."]
+    heading(page, descriptions[pages.index(page)])
+    if not db.MACRO and page==pages[2]:
+        macro(None,None)
+        return
     if page==pages[3]:
         evaluation()
         return
@@ -208,7 +261,8 @@ def main():
         st.error('Snapshot unavailable or invalid. Check BANK_DASHBOARD_SNAPSHOT.' if db.snapshot() else 'Warehouse unavailable or integrity checks failed. Check the local PostgreSQL service, environment and Phase 5 marts, then refresh. Model evaluation is available independently.')
         return
     dates=sorted(full.report_date.unique())
-    p,l,r=st.columns([2,1,1])
+    with st.container(key="filters"):
+        p,l,r=st.columns([2,1,1])
     pop=p.selectbox('Reporting population',list(db.POP))
     start=l.selectbox('From quarter',dates,format_func=quarter)
     end=r.selectbox('Through quarter',dates,index=len(dates)-1,format_func=quarter)
@@ -220,7 +274,7 @@ def main():
         st.info('No matching reports. Expand the date range or population.')
         return
     calendar=pd.date_range(start,end,freq='QE')
-    st.caption(f"{pop}  /  {quarter(start)} – {quarter(end)}  /  {len(a):,} bank-quarters  ·  FDIC BankFind{'' if not db.MACRO else ' + FRED'}  ·  — indicates unavailable")
+
     if page==pages[1]:
         explorer(a,calendar)
     elif page==pages[4]:
@@ -231,7 +285,8 @@ def main():
             overview(a,s)
         else:
             macro(a,s)
-    st.caption('Insured candidates meet historical active, insured and bank-class criteria. See the README for definitions and coverage rules.')
+    st.divider()
+    st.caption(f"FDIC BankFind · {len(a):,} bank-quarters · — indicates unavailable. Insured candidates are historically active and insured with class N, NM, SM, SB, SI or SL. Header artwork is decorative.")
 
 
 main()

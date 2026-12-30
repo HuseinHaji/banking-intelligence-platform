@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+body{margin:0;color:#d1dfed;font:14px system-ui}
+canvas{display:block;width:100%;height:240px;touch-action:pan-y;cursor:grab}
+label{display:flex;align-items:center;gap:14px;margin:6px}
+input{flex:1;min-width:50px;accent-color:#58dec3}
+output{color:#7de8d6}
+</style>
+<canvas aria-label="Projected bank counts by quarter and asset band. Use the controls for exact values."></canvas>
+<label>Rotation<input type="range" min="10" max="73" value="34" id="angle"></label>
+<label>Quarter<input type="range" min="0" id="period"><output></output></label>
+<div id="counts"></div>
+<script>
+const {columns,index,data}=__COUNTS__;
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'),
+angle=document.querySelector('#angle'), period=document.querySelector('#period');
+const palette=['#56e2c2','#80aaff','#ffbe79','#bc99ff'];
+period.max=index.length-1;
+period.value=period.max;
+const peak=Math.max(1,...data.flat());
+function render(){
+ const t=+period.value;
+ document.querySelector('output').textContent=index[t];
+ document.querySelector('#counts').replaceChildren(...columns.map((k,j)=>{
+  const el=document.createElement('span');
+  el.style.color=palette[j];
+  el.textContent=k.slice(3)+' USD · '+(data[t][j]??'—')+' banks　';
+  return el;
+ }));
+ if(!ctx)return;
+ const w=canvas.clientWidth, scale=Math.min(2,devicePixelRatio);
+ if(!w)return;canvas.width=w*scale;canvas.height=240*scale;ctx.scale(scale,scale);
+ const a=angle.value*Math.PI/180, c=Math.cos(a),s=Math.sin(a);
+ const depth=columns.length, width=9, dx=width/index.length;
+ function project(x,y,z){
+  return [w/2+(x*c-y*s)*.91*w/(width*c+depth*s),162+(x*s+y*c)*10-z*100];
+ }
+ ctx.fillStyle='#c1d1e6';
+ ctx.font='13px system-ui';
+ ctx.fillText(index[0],8,22);
+ ctx.textAlign='right';
+ ctx.fillText(index[index.length-1],w-8,22);
+ function face(vertices,color){
+  ctx.fillStyle=color;ctx.beginPath();
+  for(const point of vertices)ctx.lineTo(...project(...point));
+  ctx.closePath();ctx.fill();
+ }
+ for(let i=0;i<index.length;i++)for(let j=0;j<depth;j++){
+  const n=data[i][j];if(n===null)continue;
+  const x=i*dx-width/2,y=j-depth/2,X=x+dx*.84,Y=y+.78,z=n/peak;
+  const color=palette[j];
+  ctx.globalAlpha=i===t?1:.76;
+  face([[x,Y,0],[X,Y,0],[X,Y,z],[x,Y,z]],color+'b0');
+  face([[X,y,0],[X,Y,0],[X,Y,z],[X,y,z]],color+'70');
+  face([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],i===t?'#fff':color);
+ }
+}
+if(!ctx){canvas.style.display="none";angle.parentElement.hidden=true;angle.parentElement.style.display='none';}
+let start;
+canvas.onpointerdown=e=>{start=[e.clientX,+angle.value];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)&&start){
+ angle.value=start[1]+(e.clientX-start[0])/3;render();
+}};
+angle.oninput=period.oninput=window.onresize=render;
+if(ctx)new ResizeObserver(render).observe(canvas);
+render();
+</script></html>
