@@ -1,10 +1,18 @@
 # Banking Intelligence Platform
 
-Explore US bank balance sheets, compare an institution with its peers and inspect how a fixed monitoring model performed on later quarters. This portfolio project connects Python ingestion, PostgreSQL, dbt, Airflow and Streamlit.
+**[Open the interactive banking atlas](https://huseinhaji.github.io/banking-intelligence-platform/)** · [Open the Streamlit dashboard](https://banking-intelligence-platform-kbybc7urmu6uzjqohfcqee.streamlit.app/)
+
+Explore US bank balance sheets, compare an institution with its peers and inspect how a fixed monitoring model performed on later quarters. This portfolio project connects Python ingestion, PostgreSQL, dbt, Airflow, React and Streamlit.
 
 **244,615 bank-quarters · 6,600 FDIC certificates · 2015 Q1 through 2026 Q3**
 
-## Run the dashboard
+## Explore the data
+
+Use the [3D asset landscape](https://huseinhaji.github.io/banking-intelligence-platform/#Landscape) to select a bank, then compare its financial history with size-matched peers. The table shows exact balances in USD thousands. Tower heights follow the square root of assets. The layout is illustrative.
+
+The [React frontend](frontend/README.md) runs entirely in the browser. Both applications use the same FDIC snapshot and recorded evaluation results. GitHub Pages serves the compiled site from the root of `gh-pages`. Streamlit Community Cloud runs `hosted/app.py` from `main`.
+
+## Run the Streamlit dashboard
 
 From the repository root with Python 3.11 on macOS or Linux, run
 
